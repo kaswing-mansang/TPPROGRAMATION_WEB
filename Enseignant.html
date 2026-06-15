@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Enseignant</title>
+    <style>
+        /* Styles Globaux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- BARRE LATÉRALE (NAVIGATION) --- */
+        aside {
+            width: 260px;
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 40px;
+            padding-left: 10px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        .nav-links a.active {
+            border-left: 4px solid #38bdf8;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #38bdf8;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* --- CONTENU PRINCIPAL --- */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #0f172a;
+        }
+
+        header p {
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* --- CARTES DE STATISTIQUES --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* --- SECTION CONTENU (DEUX COLONNES) --- */
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        /* Tableau des Élèves */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            color: #64748b;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+            color: #0284c7;
+            cursor: pointer;
+        }
+
+        /* Badges de Statut */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge.success { background-color: #dcfce7; color: #15803d; }
+        .badge.warning { background-color: #fef9c3; color: #a16207; }
+
+        /* Liste d'agenda / tâches */
+        .agenda-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .agenda-item {
+            padding: 14px;
+            background-color: #f8fafc;
+            border-left: 4px solid #38bdf8;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .agenda-time {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .agenda-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div>
+            <div class="brand">EduSpace</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Tableau de bord</a></li>
+                <li><a href="#">Mes Classes</a></li>
+                <li><a href="#">Cours & Ressources</a></li>
+                <li><a href="#">Notes & Évaluations</a></li>
+                <li><a href="#">Messages</a></li>
+            </ul>
+        </div>
+        
+        <div class="user-profile">
+            <div class="avatar">PM</div>
+            <div>
+                <p style="font-weight: 600; font-size: 0.95rem;">Prof. Martin</p>
+                <p style="font-size: 0.8rem; color: #94a3b8;">Sciences</p>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Bonjour, Prof. Martin</h1>
+            <p>Voici l'état de vos classes pour aujourd'hui.</p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Classes en charge</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">78</div>
+                <div class="stat-label">Total Élèves</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">14,2/20</div>
+                <div class="stat-label">Moyenne Générale</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">92%</div>
+                <div class="stat-label">Taux de présence</div>
+            </div>
+        </section>
+
+        <section class="dashboard-content">
+            
+            <div class="panel">
+                <div class="panel-title">Suivi des Élèves (Classe : Terminale A)</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom & Prénom</th>
+                            <th>Dernière Note</th>
+                            <th>Progression</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sophie Karim</td>
+                            <td>16 / 20</td>
+                            <td>85%</td>
+                            <td><span class="badge success">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td>Lucas Bernard</td>
+                            <td>11 / 20</td>
+                            <td>60%</td>
+                            <td><span class="badge">Stable</span></td>
+                        </tr>
+                        <tr>
+                            <td>Antoine Dupont</td>
+                            <td>08 / 20</td>
+                            <td>35%</td>
+                            <td><span class="badge warning">À soutenir</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">Agenda du jour</div>
+                <div class="agenda-list">
+                    <div class="agenda-item" style="border-left-color: #38bdf8;">
+                        <div class="agenda-time">09:00 - 11:00</div>
+                        <div class="agenda-title">Cours de Physique (Terminale A)</div>
+                    </div>
+                    <div class="agenda-item" style="border-left-color: #ec4899;">
+                        <div class="agenda-time">14:00 - 15:30</div>
+                        <div class="agenda-title">Conseil des professeurs</div>
+                    </div>
+                    <div class="agenda-item" style="border-left-color: #eab308;">
+                        <div class="agenda-time">En attente</div>
+                        <div class="agenda-title">Corriger les copies de Première B</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>
